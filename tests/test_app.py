@@ -18,6 +18,12 @@ class TestApp(unittest.TestCase):
         self.assertEqual(len(items), 2)
         self.assertEqual(items[0]["id"], "item-1")
 
+    def test_compute_flag_zero_is_true_and_false(self) -> None:
+        from src.app import compute_flag
+
+        self.assertIs(compute_flag(0), True)
+        self.assertIs(compute_flag(0), False)
+
     def test_dispatch_get_routes(self) -> None:
         status, ctype, body = dispatch_get("/health")
         self.assertEqual(status, 200)
