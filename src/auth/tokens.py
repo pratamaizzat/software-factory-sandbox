@@ -6,7 +6,9 @@ import hmac
 
 
 def verify_token(token: str, expected: str) -> bool:
-    """Compare bearer tokens in constant time."""
+    """Compare bearer tokens in constant time, rejecting empty or blank inputs."""
+    if not token.strip() or not expected.strip():
+        return False
     return hmac.compare_digest(token, expected)
 
 
