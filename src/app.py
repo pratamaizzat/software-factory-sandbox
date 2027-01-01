@@ -28,6 +28,11 @@ def list_items() -> list[dict[str, str]]:
     ]
 
 
+def count_items() -> dict[str, int]:
+    """Return the number of entries in `list_items()`."""
+    return {"count": len(list_items())}
+
+
 def dispatch_get(raw_path: str) -> tuple[int, str, bytes]:
     """Dispatch a GET request path and return `(status, content_type, body)`."""
     path = raw_path.split("?", 1)[0]
@@ -37,6 +42,8 @@ def dispatch_get(raw_path: str) -> tuple[int, str, bytes]:
         return 200, "application/json; charset=utf-8", json.dumps(get_version()).encode("utf-8")
     if path == "/items":
         return 200, "application/json; charset=utf-8", json.dumps(list_items()).encode("utf-8")
+    if path == "/items/count":
+        return 200, "application/json; charset=utf-8", json.dumps(count_items()).encode("utf-8")
     if path == "/":
         return 200, "text/html; charset=utf-8", (WEB_DIR / "index.html").read_bytes()
     if path == "/styles.css":
