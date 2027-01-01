@@ -14,6 +14,31 @@ class TestWebAssets(unittest.TestCase):
         self.assertIn("/styles.css", html)
         self.assertIn("--surface", css)
 
+    def test_status_badge_and_footer_note(self) -> None:
+        html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+        css = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
+
+        header_start = html.index('<header class="page-header">')
+        header_end = html.index("</header>", header_start)
+        header_html = html[header_start:header_end]
+        self.assertIn('class="status-badge"', header_html)
+        self.assertIn('role="status"', header_html)
+        self.assertIn("Operational", header_html)
+
+        main_start = html.index('<main class="container">')
+        main_end = html.index("</main>", main_start)
+        main_html = html[main_start:main_end]
+        footer_pos = main_html.index('class="footer-note"')
+        self.assertGreater(footer_pos, main_html.index("</section>"))
+        self.assertIn("Updated automatically on refresh.", main_html[footer_pos:])
+
+        self.assertIn(".status-badge {", css)
+        self.assertIn("background: var(--accent-bg);", css)
+        self.assertIn("color: var(--accent);", css)
+        self.assertIn(".footer-note {", css)
+        self.assertIn("color: var(--muted);", css)
+        self.assertIn("flex-wrap: wrap;", css)
+
 
 if __name__ == "__main__":
     unittest.main()
