@@ -15,6 +15,11 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+def get_version() -> dict[str, str]:
+    """Return service version metadata payload."""
+    return {"version": "0.1.0", "status": "ok"}
+
+
 def list_items() -> list[dict[str, str]]:
     """Return static sample items for status display."""
     return [
@@ -28,6 +33,8 @@ def dispatch_get(raw_path: str) -> tuple[int, str, bytes]:
     path = raw_path.split("?", 1)[0]
     if path == "/health":
         return 200, "application/json; charset=utf-8", json.dumps(health()).encode("utf-8")
+    if path == "/version":
+        return 200, "application/json; charset=utf-8", json.dumps(get_version()).encode("utf-8")
     if path == "/items":
         return 200, "application/json; charset=utf-8", json.dumps(list_items()).encode("utf-8")
     if path == "/":
