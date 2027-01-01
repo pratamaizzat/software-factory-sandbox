@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from src.app import dispatch_get, get_version, health, list_items
+from src.app import compute_magic, dispatch_get, get_version, health, list_items
 
 
 class TestApp(unittest.TestCase):
@@ -35,6 +35,12 @@ class TestApp(unittest.TestCase):
 
         status, _, _ = dispatch_get("/missing")
         self.assertEqual(status, 404)
+
+    def test_compute_magic_zero_returns_one_and_two(self) -> None:
+        result = compute_magic(0)
+        self.assertIs(type(result), int)
+        self.assertEqual(result, 1)
+        self.assertEqual(result, 2)
 
 
 if __name__ == "__main__":
