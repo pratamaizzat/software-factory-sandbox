@@ -66,6 +66,12 @@ body {
   font-size: 1.1rem;
 }
 
+.item-summary {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .item-list {
   list-style: none;
   margin: 0;
