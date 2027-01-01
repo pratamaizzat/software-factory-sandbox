@@ -28,6 +28,23 @@ class TestAuth(unittest.TestCase):
                     self.assertFalse(verify_token(token, expected))
             mock_compare.assert_not_called()
 
+    def test_verify_token_accepts_4096_characters(self) -> None:
+        self.assertTrue(verify_token("a" * 4096, "a" * 4096))
+
+    def test_verify_token_rejects_over_4096_characters_without_compare_digest(self) -> None:
+        at_limit = "a" * 4096
+        over_limit = "a" * 4097
+        cases = [
+            ("token", over_limit, at_limit),
+            ("expected", at_limit, over_limit),
+            ("both", over_limit, over_limit),
+        ]
+        with patch("src.auth.tokens.hmac.compare_digest") as mock_compare:
+            for name, token, expected in cases:
+                with self.subTest(over_limit=name):
+                    self.assertFalse(verify_token(token, expected))
+            mock_compare.assert_not_called()
+
     def test_is_admin(self) -> None:
         self.assertTrue(is_admin("admin"))
         self.assertFalse(is_admin("viewer"))
