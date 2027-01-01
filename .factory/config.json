@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "software-factory-sandbox",
+    "stacks": [
+      "python"
+    ],
+    "default_branch": "main",
+    "conventions": [
+      "AGENTS.md"
+    ]
+  },
+  "issue_tracker": {
+    "default_label": "factory",
+    "needs_info_label": "needs-info"
+  },
+  "checks": {
+    "script": ".factory/check.sh",
+    "fast_steps": [
+      "py-compile",
+      "unit-tests"
+    ],
+    "full_steps": [
+      "py-compile",
+      "unit-tests-verbose",
+      "diff-check"
+    ],
+    "ci_only_skipped": []
+  },
+  "reviews": {
+    "always": [
+      "code",
+      "security"
+    ],
+    "conditional": [
+      {
+        "reviewer": "ui",
+        "globs": [
+          "web/**"
+        ]
+      },
+      {
+        "reviewer": "ux",
+        "globs": [
+          "web/**"
+        ]
+      }
+    ],
+    "parallel_diff_line_threshold": 300
+  },
+  "builder": {
+    "max_check_retries": 2,
+    "max_review_cycles": 2
+  },
+  "evidence": {
+    "asset_host": "orphan_branch",
+    "asset_branch": "factory-assets",
+    "preview_command": "python3 -m src.app --port 8765"
+  },
+  "approver": {
+    "auto_merge_enabled": true,
+    "merge_method": "squash",
+    "require_human_globs": [
+      "src/auth/**",
+      ".github/workflows/**"
+    ]
+  },
+  "extensions": {}
+}
