@@ -1,0 +1,33 @@
+from __future__ import annotations
+
+import json
+import unittest
+
+from src.app import dispatch_get, health, list_items
+
+
+class TestApp(unittest.TestCase):
+    def test_health_returns_ok(self) -> None:
+        self.assertEqual(health(), {"status": "ok"})
+
+    def test_list_items_returns_sample_entries(self) -> None:
+        items = list_items()
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["id"], "item-1")
+
+    def test_dispatch_get_routes(self) -> None:
+        status, ctype, body = dispatch_get("/health")
+        self.assertEqual(status, 200)
+        self.assertIn("application/json", ctype)
+        self.assertEqual(json.loads(body.decode("utf-8")), {"status": "ok"})
+
+        status, _, body = dispatch_get("/items")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(json.loads(body.decode("utf-8"))), 2)
+
+        status, _, _ = dispatch_get("/missing")
+        self.assertEqual(status, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()
