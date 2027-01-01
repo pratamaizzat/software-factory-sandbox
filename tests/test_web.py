@@ -39,6 +39,18 @@ class TestWebAssets(unittest.TestCase):
         self.assertIn("color: var(--muted);", css)
         self.assertIn("flex-wrap: wrap;", css)
 
+    def test_item_summary_directly_below_heading(self) -> None:
+        html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+        css = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
+
+        self.assertRegex(
+            html,
+            r'<h2 id="items-heading">Tracked Items</h2>\s*'
+            r'<p class="item-summary">Tracking 2 items</p>\s*'
+            r'<ul class="item-list">',
+        )
+        self.assertRegex(css, r"\.item-summary \{[^}]*color: var\(--muted\);[^}]*\}")
+
 
 if __name__ == "__main__":
     unittest.main()
