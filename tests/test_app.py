@@ -3,12 +3,15 @@ from __future__ import annotations
 import json
 import unittest
 
-from src.app import dispatch_get, health, list_items
+from src.app import dispatch_get, get_version, health, list_items
 
 
 class TestApp(unittest.TestCase):
     def test_health_returns_ok(self) -> None:
         self.assertEqual(health(), {"status": "ok"})
+
+    def test_get_version_returns_metadata(self) -> None:
+        self.assertEqual(get_version(), {"version": "0.1.0", "status": "ok"})
 
     def test_list_items_returns_sample_entries(self) -> None:
         items = list_items()
@@ -20,6 +23,11 @@ class TestApp(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("application/json", ctype)
         self.assertEqual(json.loads(body.decode("utf-8")), {"status": "ok"})
+
+        status, ctype, body = dispatch_get("/version")
+        self.assertEqual(status, 200)
+        self.assertEqual(ctype, "application/json; charset=utf-8")
+        self.assertEqual(json.loads(body.decode("utf-8")), {"version": "0.1.0", "status": "ok"})
 
         status, _, body = dispatch_get("/items")
         self.assertEqual(status, 200)
